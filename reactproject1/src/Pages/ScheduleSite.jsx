@@ -4,7 +4,7 @@ import './ScheduleSites/AddEvent.jsx'
 import './ScheduleSites/AddBulkEvent.jsx'
 
 import { useNavigate } from 'react-router-dom';
-
+    
 
 export function ScheduleSite() {
     const [currentDate, setCurrentDate] = useState(new Date());
@@ -76,9 +76,28 @@ export function ScheduleSite() {
         )
     }
     for(let k = firstDay.getDay(); k > 0;k--){/*Adds the last days of the previous month */
+        const cellDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, lastDayPrevMonth.getDate() - k+1);
+        const cellStr = toDateStr(cellDate);
+        const dayEvents = getEventsForDate(cellStr);
         divDates.push(
         <div key={"PrevMonth-" + k} className="date-space" onClick={() => handleDateClick(lastDayPrevMonth.getDate() - k+1, "Previous")}>
             <h3>{lastDayPrevMonth.getDate() - k+1}</h3>
+            {dayEvents.map((evt) => {
+                    const end = evt.endDate || evt.startDate;
+                    const isStart = evt.startDate === cellStr;
+                    const isEnd = end === cellStr;
+                    const isSunday = cellDate.getDay() === 0;
+
+                    return (
+                        <div
+                            key={evt.eventId || evt.eventTitle + evt.startDate}
+                            className={`event ${isStart ? 'event-start' : ''} ${isEnd ? 'event-end' : ''}`}
+                            onClick={(e) => e.stopPropagation()} // don't trigger the date box's onClick
+                        >
+                            <h4>{isStart || isSunday ? evt.eventTitle : '\u00A0'}</h4>
+                        </div>
+                    );
+                })}
         </div>
         );    
     }
@@ -109,9 +128,28 @@ export function ScheduleSite() {
         );
     }
     for(let p = 1; p < 7-lastDay.getDay();p++){/*Adds the first days of the next month */
+        const cellDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, p);
+        const cellStr = toDateStr(cellDate);
+        const dayEvents = getEventsForDate(cellStr);
         divDates.push(
         <div key={"NextMonth-" + p} className="date-space" onClick={() => handleDateClick(p,"Next")}>
             <h3>{p}</h3>
+            {dayEvents.map((evt) => {
+                    const end = evt.endDate || evt.startDate;
+                    const isStart = evt.startDate === cellStr;
+                    const isEnd = end === cellStr;
+                    const isSunday = cellDate.getDay() === 0;
+
+                    return (
+                        <div
+                            key={evt.eventId || evt.eventTitle + evt.startDate}
+                            className={`event ${isStart ? 'event-start' : ''} ${isEnd ? 'event-end' : ''}`}
+                            onClick={(e) => e.stopPropagation()} // don't trigger the date box's onClick
+                        >
+                            <h4>{isStart || isSunday ? evt.eventTitle : '\u00A0'}</h4>
+                        </div>
+                    );
+                })}
         </div>
         );    
     }

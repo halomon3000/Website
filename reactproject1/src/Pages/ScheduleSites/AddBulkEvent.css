@@ -1,8 +1,14 @@
 .BulkEventBox {
-    width: 100%;          /* Fills the container width (or use a fixed value like 400px) */
-    max-width: 500px;     /* Prevents the box from getting too wide on large screens */
-    padding: 12px 16px;   /* Increases inner space, making the box taller and wider */
-    font-size: 18px;      /* Enlarges the typed text and placeholder */
+    width: 100%;          
+    max-width: 500px; 
+    height: 60vh;    
+    padding: 12px 16px;   
+    font-size: 18px;      
     box-sizing: border-box;
+    display: block;
+}
 
+.BulkEventForm {
+  display: flex;
+  flex-direction: column;
 }
